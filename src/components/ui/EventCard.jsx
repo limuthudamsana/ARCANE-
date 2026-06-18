@@ -15,7 +15,7 @@ export default function EventCard({ event }) {
           {formatEventShortDate(event.datetime)}
         </div>
         {event.featured && (
-          <div className="absolute right-4 top-4 rounded-full border border-arcane-purple/25 bg-[#16131d]/90 px-3 py-1 text-[11px] uppercase tracking-[0.3em] text-arcane-purple shadow-lg shadow-black/20">
+          <div className="absolute right-4 top-4 rounded-full border border-white/15 bg-[#2f0f59]/90 px-3 py-1 text-[11px] uppercase tracking-[0.3em] text-emerald-300 shadow-lg shadow-black/20">
             Featured
           </div>
         )}

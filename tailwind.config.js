@@ -8,11 +8,11 @@ export default {
     extend: {
       colors: {
         arcane: {
-          purple: "#CBC3E3",
-          glow: "#B19EEF",
+          purple: "#7C3AED",
+          glow: "#9D5FF3",
           dark: "#0A0A0F",
           card: "#111118",
-          border: "rgba(203, 195, 227, 0.12)",
+          border: "#2A2A3A",
         },
       },
       fontFamily: {

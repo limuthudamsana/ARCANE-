@@ -4,8 +4,8 @@ import Navbar from './Navbar'
 export default function Layout() {
   return (
     <div className="min-h-screen overflow-hidden text-slate-100 relative">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(203,195,227,0.09),_transparent_24%),radial-gradient(circle_at_80%_10%,_rgba(177,158,239,0.07),_transparent_20%)]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[#15121d]/70 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(124,58,237,0.18),_transparent_22%),radial-gradient(circle_at_80%_10%,_rgba(147,51,234,0.14),_transparent_18%),radial-gradient(circle_at_60%_80%,_rgba(79,70,229,0.08),_transparent_24%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[#12082a]/80 to-transparent" />
       <Navbar />
       <main className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
         <Outlet />

@@ -11,7 +11,7 @@
 }
 
 body {
-  background-color: #09090B;
+  background-color: #0A0A0F;
   color: #ffffff;
   font-family: 'Inter', sans-serif;
 }
@@ -27,54 +27,4 @@ input,
 select,
 textarea {
   font: inherit;
-}
-
-@keyframes arcane-letter-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-    filter: blur(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes arcane-shine {
-  from {
-    background-position: 120% 50%;
-  }
-
-  to {
-    background-position: -120% 50%;
-  }
-}
-
-.arcane-shiny-text {
-  background-size: var(--shine-spread, 110%) 100%;
-  background-image: linear-gradient(
-    var(--shine-direction, 90deg),
-    var(--shine-color, #a1a1aa) 0%,
-    var(--shine-color, #a1a1aa) 42%,
-    var(--shine-highlight, #cbc3e3) 50%,
-    var(--shine-color, #a1a1aa) 58%,
-    var(--shine-color, #a1a1aa) 100%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: arcane-shine var(--shine-speed, 4s) linear var(--shine-delay, 0s) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .arcane-shiny-text,
-  .arcane-letter {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-  }
 }

@@ -1,22 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import EventCard from '../components/ui/EventCard'
-import GhostCursor from '../components/ui/GhostCursor'
-import AnimatedH3 from '../components/ui/AnimatedH3'
-import ShinyText from '../components/ui/ShinyText'
-import StatsSection from '../components/ui/StatsSection'
-import { fetchEvents, fetchPlatformStats } from '../api/arcaneApi'
+import { fetchEvents } from '../api/arcaneApi'
 import LoadingState from '../components/ui/LoadingState'
 
 export default function Home() {
   const [events, setEvents] = useState([])
-  const [stats, setStats] = useState([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    Promise.all([fetchEvents(), fetchPlatformStats()]).then(([data, statData]) => {
+    fetchEvents().then((data) => {
       setEvents(data)
-      setStats(statData)
       setLoading(false)
     })
   }, [])
@@ -26,61 +20,28 @@ export default function Home() {
 
   return (
     <div className="space-y-16 py-10 lg:py-14">
-      <section className="relative overflow-hidden rounded-[32px] border border-arcane-purple/15 bg-[#09090B]/95 p-8 shadow-[0_30px_100px_-80px_rgba(203,195,227,0.45)] sm:p-12 lg:p-14">
-        <GhostCursor
-          color="#CBC3E3"
-          brightness={0.65}
-          trailLength={10}
-          inertia={0.25}
-          grainIntensity={0.015}
-          bloomStrength={0.12}
-          bloomRadius={0.45}
-          bloomThreshold={0.08}
-          edgeIntensity={0}
-          fadeDelayMs={120}
-          fadeDurationMs={600}
-          zIndex={5}
-        />
-        <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_18%_15%,rgba(203,195,227,0.10),transparent_28%),linear-gradient(135deg,rgba(255,255,255,0.05),transparent_35%)]" />
-        <div className="relative z-10 max-w-4xl">
-          <ShinyText
-            text="PREMIUM EVENT EXPERIENCE"
-            speed={4.8}
-            color="#A1A1AA"
-            shineColor="#CBC3E3"
-            spread={110}
-            direction="left"
-            delay={0.4}
-            className="text-xs font-semibold uppercase tracking-[0.22em]"
-          />
-          <AnimatedH3
-            text="Discover curated nights with Arcane."
-            className="mt-5 max-w-4xl text-zinc-100"
-            delay={0.08}
-            stagger={0.022}
-          />
-          <p className="mt-6 max-w-2xl text-base leading-8 text-zinc-400 sm:text-lg">
+      <div className="rounded-[40px] border border-white/10 bg-slate-950/70 p-8 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-12">
+        <div className="max-w-3xl">
+          <span className="inline-flex rounded-full border border-arcane-purple/30 bg-arcane-purple/5 px-4 py-2 text-xs uppercase tracking-[0.35em] text-arcane-purple">
+            All events
+          </span>
+          <h2 className="mt-5 text-5xl font-semibold leading-tight text-white sm:text-7xl">Events.</h2>
+          <p className="mt-6 text-lg leading-8 text-slate-300 sm:text-xl">
             Every night on the calendar — curated, intimate, and unlocked the moment you arrive. Filter by what you’re after.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
             <Link
               to="/events"
-              className="inline-flex items-center justify-center rounded-full bg-arcane-purple px-6 py-3 text-sm font-semibold text-[#09090B] shadow-[0_18px_50px_-34px_rgba(203,195,227,0.75)] transition duration-200 hover:-translate-y-0.5 hover:bg-arcane-glow"
+              className="inline-flex items-center justify-center rounded-full bg-arcane-purple px-6 py-3 text-sm font-semibold text-white shadow-[0_18px_50px_-30px_rgba(124,58,237,0.9)] transition hover:bg-[#6f3fe1]"
             >
               Browse all events
             </Link>
-            <div className="rounded-3xl border border-arcane-purple/15 bg-white/[0.04] p-4 text-sm leading-6 text-zinc-400">
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300">
               Premium Sri Lankan event discovery and ticketing, tailored for modern nightlife and elevated soirées.
             </div>
           </div>
         </div>
-      </section>
-
-      {loading ? (
-        <LoadingState />
-      ) : (
-        <StatsSection stats={stats} />
-      )}
+      </div>
 
       <section>
         <div className="mb-8 flex items-center justify-between gap-4">

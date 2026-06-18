@@ -33,42 +33,6 @@ export async function fetchEvents() {
   return simulateDelay([...cache.events])
 }
 
-export async function fetchPlatformStats() {
-  const soldTickets = cache.ticketTypes.reduce((sum, ticket) => sum + ticket.soldQty, 0)
-  const totalInventory = cache.ticketTypes.reduce((sum, ticket) => sum + ticket.totalQty, 0)
-  const remainingTickets = cache.ticketTypes.reduce((sum, ticket) => sum + Math.max(0, ticket.totalQty - ticket.soldQty - ticket.heldQty), 0)
-  const revenue = cache.orders.reduce((sum, order) => sum + (order.amount || 0), 0)
-  const checkIns = cache.scanLogs.filter((entry) => entry.result === 'Valid').length
-  const sellOutRate = totalInventory ? Math.round((soldTickets / totalInventory) * 100) : 0
-
-  return simulateDelay([
-    {
-      label: 'Sold Tickets',
-      value: soldTickets,
-      suffix: '+',
-      description: 'Tickets sold across live Arcane event inventory',
-    },
-    {
-      label: 'Events Hosted',
-      value: cache.events.length,
-      suffix: '+',
-      description: 'Curated nights, galas, rooftops and premium events',
-    },
-    {
-      label: 'Tickets Remaining',
-      value: remainingTickets,
-      description: 'Available inventory from the trusted API adapter',
-    },
-    {
-      label: revenue > 0 ? 'Revenue Generated' : 'Sell-out Rate',
-      value: revenue > 0 ? revenue : sellOutRate,
-      prefix: revenue > 0 ? 'Rs ' : '',
-      suffix: revenue > 0 ? '' : '%',
-      description: revenue > 0 ? `${checkIns} check-ins completed so far` : 'Average ticket sell-through rate',
-    },
-  ])
-}
-
 export async function fetchEventById(eventId) {
   return simulateDelay(cache.events.find((event) => event.id === eventId) || null)
 }
